@@ -10,7 +10,7 @@ namespace ReadingTracker_GD.Models
         [JsonPropertyName("title")]
         public string? Title { get; set; }
 
-        [JsonPropertyName("autho_name")]
+        [JsonPropertyName("author_name")]
         public List<string>? AuthorName { get; set; }
 
         [JsonPropertyName("cover_i")]

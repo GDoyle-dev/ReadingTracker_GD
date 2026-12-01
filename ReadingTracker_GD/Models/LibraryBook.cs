@@ -2,7 +2,7 @@
 
 namespace ReadingTracker_GD.Models
 {
-    internal class LibraryBook
+    public class LibraryBook
     {
         public string OpenLibraryKey { get; set; } = "";
         public string Title { get; set; } = "";
@@ -61,22 +61,22 @@ namespace ReadingTracker_GD.Models
         [JsonIgnore]
         public string RatingText => Rating > 0 ? $"Rating: {Rating}/5" : "Not rated";
 
-        [JsonIgnore]
-        public double CoverWidth
-        {
-            get
-            {
-                if (App.Settings.CoverSize == "Small")
-                    return 48;
-                if (App.Settings.CoverSize == "Large")
-                    return 96;
-                return 64;
+        /* [JsonIgnore]
+         public double CoverWidth
+         {
+             get
+             {
+                 if (App.Settings.CoverSize == "Small")
+                     return 48;
+                 if (App.Settings.CoverSize == "Large")
+                     return 96;
+                 return 64;
 
-            }
-        }
+             }
+         }
 
         [JsonIgnore]
-        public double CoverHeight => CoverWidth * 1.5;
+        public double CoverHeight => CoverWidth * 1.5;*/
 
         public void SetStatus(string newStatus)
         {

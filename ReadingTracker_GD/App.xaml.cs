@@ -1,10 +1,17 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
+﻿using ReadingTracker_GD.Models;
+using ReadingTracker_GD.Services;
 namespace ReadingTracker_GD
 {
     public partial class App : Application
     {
         public static HttpClient http { get; } = new HttpClient();
+
+        public static LibraryService Library { get; } = new LibraryService();
+
+       // public static Appsettings Settings { get; } = new Appsettings();
+        public static int SettingsVersion { get; } = 0;
+
+
         public App()
         {
             InitializeComponent();
