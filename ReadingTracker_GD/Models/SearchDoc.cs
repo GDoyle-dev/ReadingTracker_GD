@@ -34,7 +34,7 @@ namespace ReadingTracker_GD.Models
         }
 
         [JsonIgnore]
-        public] string DisplayAuthors
+        public string DisplayAuthors
         {
             get
             {

@@ -3,7 +3,6 @@ using ReadingTracker_GD.Services;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using Windows.ApplicationModel.Chat;
 
 namespace ReadingTracker_GD.ViewModels
 {

@@ -3,7 +3,7 @@
     x:Class="ReadingTracker_GD.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:ReadingTracker_GD"
+    xmlns:local="clr-namespace:ReadingTracker_GD.Views"
     Title="ReadingTracker_GD">
 
     <ShellContent

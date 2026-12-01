@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:models="clr-namespace:ReadingTracker.Models"
-             xmlns:vm="clr-namespace:ReadingTracker.ViewModels"
-             x:Class="ReadingTracker.Views.SearchPage"
+             xmlns:models="clr-namespace:ReadingTracker_GD.Models"
+             xmlns:vm="clr-namespace:ReadingTracker_GD.ViewModels"
+             x:Class="ReadingTracker_GD.Views.SearchPage"
              x:DataType="vm:SearchViewModel"
              Title="Search">
     <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">

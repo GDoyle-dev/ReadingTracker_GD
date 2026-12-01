@@ -1,6 +1,6 @@
 ﻿using ReadingTracker_GD.ViewModels;
 
-namespace ReadingTracker_GD
+namespace ReadingTracker_GD.Views
 {
     public partial class SearchPage : ContentPage
     {
