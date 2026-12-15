@@ -59,7 +59,7 @@ namespace ReadingTracker_GD.Services
 
         public LibraryBook? Find(string key)
         {
-            foreach(LibraryBook book in Books)
+            foreach (LibraryBook book in Books)
             {
                 if (book.OpenLibraryKey == key)
                     return book;

@@ -85,6 +85,9 @@ namespace ReadingTracker_GD.ViewModels
                 if (docs.Count == 0)
                     Message = $"No books found for \"{q}\".";
 
+                if (docs.Count > 0 && _search.LastResultFromCache)
+                    Message = $"Showing cached results for \"{q}\".";
+
             }
             catch (Exception)
             {
