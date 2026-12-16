@@ -7,7 +7,7 @@
     Title="ReadingTracker_GD">
 
     <TabBar>
-        <ShellContent Title="Search" ContentTemplate="{DataTemplate local:SearchPage}" Route="SearchPage"/>.
+        <ShellContent Title="Search" ContentTemplate="{DataTemplate local:SearchPage}" Route="SearchPage"/>
         <ShellContent Title="Library" ContentTemplate="{DataTemplate local: LibraryPage}" Route="Librarypage"/>
         <ShellContent Title="Stats" ContentTemplate="{DataTemplate local: StatsPage}" Route="StatsPage"/>
     </TabBar>

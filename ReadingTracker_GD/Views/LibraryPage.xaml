@@ -3,6 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker_GD.Views.LibraryPage"
              Title="LibraryPage">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Settings" Clicked="Settings_Clicked"/>
+    </ContentPage.ToolbarItems>
     <VerticalStackLayout>
         <Label 
             Text="Welcome to .NET MAUI!"
