@@ -9,7 +9,23 @@
         <VerticalStackLayout Padding="16" Spacing="12">
             <Grid HeightRequest="220" BackgroundColor="LightGrey">
                 <Label Text="No cover" TextColor="Grey" HorizontalOptions="Center" VerticalOptions="Center" />
+                <Image Source="{Binding CoverUrl}" Aspect="AspectFit"/>
             </Grid>
+                    <Label Text="{Binding DisplayTitle}" FontSize="Large" FontAttributes="Bold"/>
+                    <Label Text="{Binding DisplayAuthors}"/>
+                    <Label Text="{Binding DisplayYear, StringFormat='First published in {0}'}"/>
+                    <Label Text="{Binding DisplayEditions}"/>
+
+                    <Picker x:Name="StatusPicker" Title="Select Status">
+                        <Picker.Items>
+                            <x:String>Want to Read</x:String>
+                            <x:String>Currently Reading</x:String>
+                            <x:String>Completed</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Button x:Name="AddButton" Text="Add to Library" Clicked="Add_Clicked"/>
+            <Label x:Name="StatusLabel" HorizontalOptions="Center"/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

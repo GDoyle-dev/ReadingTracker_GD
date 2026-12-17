@@ -2,7 +2,7 @@
 
 namespace ReadingTracker_GD.Models
 {
-    internal class SearchDoc
+    public class SearchDoc
     {
         [JsonPropertyName("key")]
         public string? Key { get; set; }
@@ -12,6 +12,9 @@ namespace ReadingTracker_GD.Models
 
         [JsonPropertyName("author_name")]
         public List<string>? AuthorName { get; set; }
+
+        [JsonPropertyName("first_publish_year")]
+        public int? FirstPublishYear { get; set; }
 
         [JsonPropertyName("cover_i")]
 
@@ -41,6 +44,17 @@ namespace ReadingTracker_GD.Models
                 if (AuthorName != null && AuthorName.Count > 0)
                     return string.Join(", ", AuthorName);
                 return "Unknown author";
+            }
+        }
+
+        [JsonIgnore]
+        public string DisplayYear
+        {
+            get
+            {
+                if(FirstPublishYear != null)
+                    return FirstPublishYear.ToString();
+                return "Year unknown";
             }
         }
 

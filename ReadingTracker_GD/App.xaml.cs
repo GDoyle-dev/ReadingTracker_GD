@@ -8,7 +8,7 @@ namespace ReadingTracker_GD
 
         public static LibraryService Library { get; } = new LibraryService();
 
-       //public static Appsettings Settings { get; } = new Appsettings();
+       public static AppSettings Settings { get; } = new AppSettings();
         public static int SettingsVersion { get; } = 0;
 
 
