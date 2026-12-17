@@ -1,15 +1,64 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ReadingTracker_GD.Models"
              x:Class="ReadingTracker_GD.Views.LibraryPage"
-             Title="LibraryPage">
+             Title="My Library">
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Settings" Clicked="Settings_Clicked"/>
     </ContentPage.ToolbarItems>
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16" RowSpacing="8">
+
+    <Entry Grid.Row="0" Placeholder="Search your Library" Text="{Binding SearchText}"/>
+
+    <Picker Grid.Row="1" Title="Filter by Status" SelectedItem="{Binding StatusFilter}">
+        <Picker.Items>
+            <x:String>All</x:String>
+            <x:String>Want to Read</x:String>
+            <x:String>Currently Reading</x:String>
+            <x:String>Completed</x:String>
+        </Picker.Items>
+    </Picker>
+
+    <HorizontalStackLayout Grid.Row="2" Spacing="6">
+        <Label Text="Sort by:" VerticalOptions="Center"/>
+        <Button Text="Title" Command="{Binding SortCommand}" CommandParameter="Title"/>
+        <Button Text="Author" Command="{Binding SortCommand}" CommandParameter="Author"/>
+        <Button Text="Rating" Command="{Binding SortCommand}" CommandParameter="Rating"/>
+        <Button Text="Added" Command="{Binding SortCommand}" CommandParameter="Added"/>
+    </HorizontalStackLayout>
+
+    <CollectionView x:Name="BooksView" Grid.Row="3" ItemsSource="{Binding Books}"
+                    SelectionMode="Single" SelectionChanged="BooksView_SelectionChanged">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:LibraryBook">
+                <Border Padding="8" Margin="0,0,0,8" StrokeShape="RoundRectangle 8">
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                        <Grid WidthRequest="{Binding CoverWidth}" HeightRequest="{Binding CoverHeight}"
+                              BackgroundColor="LightGrey" VerticalOptions="Start">
+                            <Label Text="No Cover" FontSize="10" TextColor="Grey"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Image Source="{Binding DisplayCover}" Aspect="AspectFill"/>
+                        </Grid>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="{Binding Title}" FontAttributes="Bold"/>
+                            <Label Text="{Binding Authors}" FontSize="13"/>
+                            <Label Text="{Binding StatusLine}" FontSize="12" TextColor="Grey"/>
+                            <ProgressBar Progress="{Binding ProgressFraction}" IsVisible="{Binding ShowProgress}"/>
+                            <Label Text="{Binding RatingText}" FontSize="12"/>
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+
+    <Label Grid.Row="3" Text="No books here yet. Search for a book and add it."
+           IsVisible="{Binding IsEmpty}"
+           HorizontalOptions="Center"
+           VerticalOptions="Start"
+           Margin="0,20"/>
+    </Grid>
 </ContentPage>
