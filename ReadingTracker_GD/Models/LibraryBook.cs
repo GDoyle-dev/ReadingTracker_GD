@@ -9,7 +9,7 @@ namespace ReadingTracker_GD.Models
         public string Authors { get; set; } = "";
         public int FirstPublishYear { get; set; }
         public int CoverId { get; set; }
-        public string Status { get; set; } = "";
+        public string Status { get; set; } = "Want to Read";
         public int CurrentPage { get; set; }
         public int TotalPage { get; set; }
         public int Rating { get; set; }
@@ -17,19 +17,35 @@ namespace ReadingTracker_GD.Models
         public DateTime DateAdded { get; set; } = DateTime.Now;
         public DateTime? DateStarted { get; set; }
         public DateTime? DateFinish { get; set; }
-        public string CustomImagePath { get; set; } = "";
+        public string CustomImageFile { get; set; } = "";
 
         [JsonIgnore]
         public string CoverUrl => CoverId > 0 ? $"https://covers.openlibrary.org/b/id/{CoverId}-M.jpg" : "";
 
         [JsonIgnore]
-        public string DisplayCover
+        public string CustomImagePath
         {
             get
             {
-                if (CustomImagePath != "" && File.Exists(CustomImagePath))
-                    return CustomImagePath;
-                return CoverUrl;
+                if (CustomImageFile == "")
+                    return "";
+                return Path.Combine(FileSystem.Current.AppDataDirectory, CustomImageFile);
+            }
+        }
+
+        [JsonIgnore]
+        public ImageSource? DisplayCover
+        {
+            get
+            {
+                string path = CustomImagePath;
+                if (path != "" && File.Exists(path))
+                    return ImageSource.FromStream(() => File.OpenRead(path));
+
+                if (CoverUrl != "")
+                    return ImageSource.FromUri(new Uri(CoverUrl));
+
+                return null;
             }
         }
 
@@ -53,7 +69,7 @@ namespace ReadingTracker_GD.Models
             get
             {
                 if (ShowProgress)
-                    return $"Reading: page {CurrentPage} of {TotalPage} ({ProgressFraction * 100:FO}%)";
+                    return $"Reading: page {CurrentPage} of {TotalPage} ({ProgressFraction * 100:F0}%)";
                 return Status;
             }
         }
@@ -120,7 +136,7 @@ namespace ReadingTracker_GD.Models
                 DateAdded = DateAdded,
                 DateStarted = DateStarted,
                 DateFinish = DateFinish,
-                CustomImagePath = CustomImagePath
+                CustomImageFile = CustomImageFile
             };
         }
 
@@ -138,7 +154,7 @@ namespace ReadingTracker_GD.Models
             DateAdded = other.DateAdded;
             DateStarted = other.DateStarted;
             DateFinish = other.DateFinish;
-            CustomImagePath = other.CustomImagePath;
+            CustomImageFile = other.CustomImageFile;
         }
     }
 }

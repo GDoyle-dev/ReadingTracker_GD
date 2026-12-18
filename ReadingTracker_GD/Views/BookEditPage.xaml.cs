@@ -65,7 +65,7 @@ public partial class BookEditPage : ContentPage
 
         if(!ReadNumber(CurrentPageEntry.Text, out int current) || !ReadNumber(TotalPageEntry.Text, out int total))
         {
-            await DisplayAlertAsync("Check your input", "Pages must be whole numbers greater than 0", "OK");
+            await DisplayAlertAsync("Check your input", "Pages must be whole numbers, 0 or more", "OK");
             return;
         }
 
@@ -128,7 +128,7 @@ public partial class BookEditPage : ContentPage
             using FileStream output = File.Create(newPath);
             await input.CopyToAsync(output);
 
-            _copy.CustomImagePath = newPath;
+            _copy.CustomImageFile = newPath;
             ShowCover();
         }
         catch (Exception ex)
@@ -140,7 +140,7 @@ public partial class BookEditPage : ContentPage
 
     private void RemoveCover_Clicked(object sender, EventArgs e)
     {
-        _copy.CustomImagePath = "";
+        _copy.CustomImageFile = "";
         ShowCover(); 
     }
 

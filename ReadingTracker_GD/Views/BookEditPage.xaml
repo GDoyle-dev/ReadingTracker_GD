@@ -15,7 +15,7 @@
                     <Image x:Name="CoverImage" Aspect="AspectFit"/>
                 </Grid>
                 <Button Text="Choose Custom Cover" Clicked="ChooseCover_Clicked"/>
-                <Button Text="Remover Custom Cover" Clicked="RemoverCover_Clicked"/>
+                <Button Text="Remover Custom Cover" Clicked="RemoveCover_Clicked"/>
             </VerticalStackLayout>
 
             <VerticalStackLayout x:Name="FormPanel" Grid.Row="1" Spacing="8">
@@ -28,9 +28,16 @@
                     </Picker.Items>
                 </Picker>
 
+                <Label Text="Progress (pages)" FontAttributes="Bold"/>
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="8">
+                    <Entry x:Name="CurrentPageEntry" Placeholder="Current page" Keyboard="Numeric"/>
+                    <Label Grid.Column="1" Text="of" VerticalOptions="Center"/>
+                    <Entry x:Name="TotalPageEntry" Grid.Column="2" Placeholder="Total pages" Keyboard="Numeric"/>
+                </Grid>
+
                 <Label Text="Rating" FontAttributes="Bold"/>
                 <Stepper x:Name="RatingStepper" Minimum="0" Maximum="5" Increment="1" HorizontalOptions="Start"/>
-                <Label Text="{Binding Value, Source={x:Reference RatingStepper}, StringFormat={0:F0}/5 (0 = not rated)'}"/>
+                <Label Text="{Binding Value, Source={x:Reference RatingStepper}, StringFormat='{0:F0}/5 (0 = not rated)'}"/>
 
                 <Label Text="Review" FontAttributes="Bold"/>
                 <Editor x:Name="ReviewEditor" Placeholder="Write your Review" HeightRequest="120"/>
