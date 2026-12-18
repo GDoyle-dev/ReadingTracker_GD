@@ -2,11 +2,45 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker_GD.Views.BookEditPage"
-             Title="BookEditPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             Title="Edit Book">
+    <ScrollView>
+        <Grid x:Name="EditGrid" Padding="16" RowDefinitions="Auto, Auto" ColumnDefinitions="*"
+              ColumnSpacing="16" RowSpacing="12">
+
+            <VerticalStackLayout x:Name="CoverPanel" Grid.Row="0" Spacing="8">
+                <Label x:Name="TitleLabel" FontSize="Large" FontAttributes="Bold"/>
+                <Label x:Name="AuthorLabel"/>
+                <Grid HeightRequest="200" BackgroundColor="LightGrey">
+                    <Label Text="No Cover" TextColor="Grey" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    <Image x:Name="CoverImage" Aspect="AspectFit"/>
+                </Grid>
+                <Button Text="Choose Custom Cover" Clicked="ChooseCover_Clicked"/>
+                <Button Text="Remover Custom Cover" Clicked="RemoverCover_Clicked"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="FormPanel" Grid.Row="1" Spacing="8">
+                <Label Text="Status" FontAttributes="Bold"/>
+                <Picker x:Name="StatusPicker">
+                    <Picker.Items>
+                        <x:Srring>Want to Read</x:Srring>
+                        <x:Srring>Currently Reading</x:Srring>
+                        <x:Srring>Finished</x:Srring>
+                    </Picker.Items>
+                </Picker>
+
+                <Label Text="Rating" FontAttributes="Bold"/>
+                <Stepper x:Name="RatingStepper" Minimum="0" Maximum="5" Increment="1" HorizontalOptions="Start"/>
+                <Label Text="{Binding Value, Source={x:Reference RatingStepper}, StringFormat={0:F0}/5 (0 = not rated)'}"/>
+
+                <Label Text="Review" FontAttributes="Bold"/>
+                <Editor x:Name="ReviewEditor" Placeholder="Write your Review" HeightRequest="120"/>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button Text="Save" Clicked="Save_Clicked"/>
+                    <Button Grid.Column="1" Text="Cancel" Clicked="Cancel_Clicked"/>
+                </Grid>
+                <Button x:Name="RemoveButton" Text="Remove from Library" Clicked="Remove_Clicked"/>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
 </ContentPage>
