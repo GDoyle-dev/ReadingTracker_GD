@@ -58,7 +58,7 @@ public partial class StatsPage : ContentPage
 
     }
 
-    private void SetGoal_Clicked(object sender, EventArgs e)
+    private void SetGoal_Clicked(object? sender, EventArgs e)
     {
         if (!int.TryParse(GoalEntry.Text, out int target) || target < 1 || target > 1000)
         {
@@ -150,7 +150,7 @@ public partial class StatsPage : ContentPage
         }
     }
 
-    private async void Settings_Clicked(object sender, EventArgs e)
+    private async void Settings_Clicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("settings");
     }

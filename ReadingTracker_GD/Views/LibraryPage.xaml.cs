@@ -27,7 +27,7 @@ public partial class LibraryPage : ContentPage
         _viewModel.Refresh();
     }
 
-    private async void BooksView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private async void BooksView_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (e.CurrentSelection.Count == 0)
             return;
@@ -44,7 +44,7 @@ public partial class LibraryPage : ContentPage
         BooksView.SelectedItem = null;
     }
 
-    private async void Settings_Clicked(object sender, EventArgs e)
+    private async void Settings_Clicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("settings");
     }

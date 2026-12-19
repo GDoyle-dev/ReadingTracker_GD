@@ -24,7 +24,7 @@ public partial class SearchResultDetailPage : ContentPage
         _loaded = true;
     }
 
-    private async void Add_Clicked(object sender, EventArgs e)
+    private async void Add_Clicked(object? sender, EventArgs e)
     {
         if (Doc == null || string.IsNullOrWhiteSpace(Doc.Key))
         {

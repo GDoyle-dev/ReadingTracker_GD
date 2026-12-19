@@ -9,7 +9,7 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="10">
 
-            <Label x:Name="GoalHeading" FontSize="Large" FontAttributes="Bold"/>
+            <Label x:Name="GoalHeading" FontSize="22" FontAttributes="Bold"/>
             <Label x:Name="GoalLabel"/>
             <ProgressBar x:Name="GoalBar"/>
             <Label x:Name="PaceLabel" FontSize="12" TextColor="Grey"/>
@@ -21,14 +21,14 @@
 
             <BoxView HeightRequest="1" Color="Grey"/>
 
-            <Label Text="Summary" FontSize="Large" FontAttributes="Bold"/>
+            <Label Text="Summary" FontSize="22" FontAttributes="Bold"/>
             <Label x:Name="AverageLabel"/>
             <Label x:Name="PagesLabel"/>
 
-            <Label Text="Completed per month" FontSize="Large" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <Label Text="Completed per month" FontSize="22" FontAttributes="Bold" Margin="0,10,0,0"/>
             <VerticalStackLayout x:Name="MonthlyLayout" Spacing="4"/>
 
-            <Label Text="Most-read authors" FontSize="Large" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <Label Text="Most-read authors" FontSize="22" FontAttributes="Bold" Margin="0,10,0,0"/>
             <VerticalStackLayout x:Name="AuthorsLayout" Spacing="1"/>
         </VerticalStackLayout>
     </ScrollView>

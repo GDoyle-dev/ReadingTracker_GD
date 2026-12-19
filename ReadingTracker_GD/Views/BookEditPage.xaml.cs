@@ -53,7 +53,7 @@ public partial class BookEditPage : ContentPage
 
     
 
-    private async void Save_Clicked(object sender, EventArgs e)
+    private async void Save_Clicked(object? sender, EventArgs e)
     {
         if (Book == null)
             return;
@@ -81,13 +81,13 @@ public partial class BookEditPage : ContentPage
         await Shell.Current.GoToAsync("..");
     }
 
-    private async void Cancel_Clicked(object sender, EventArgs e)
+    private async void Cancel_Clicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("..");
 
     }
 
-    private async void Remove_Clicked(object sender, EventArgs e)
+    private async void Remove_Clicked(object? sender, EventArgs e)
     {
         if (Book == null)
             return;
@@ -101,7 +101,7 @@ public partial class BookEditPage : ContentPage
 
     }
 
-    private async void ChooseCover_Clicked(object sender, EventArgs e)
+    private async void ChooseCover_Clicked(object? sender, EventArgs e)
     {
         try
         {
@@ -133,7 +133,7 @@ public partial class BookEditPage : ContentPage
         }
     }
 
-    private void RemoveCover_Clicked(object sender, EventArgs e)
+    private void RemoveCover_Clicked(object? sender, EventArgs e)
     {
         _copy.CustomImageFile = "";
         ShowCover(); 

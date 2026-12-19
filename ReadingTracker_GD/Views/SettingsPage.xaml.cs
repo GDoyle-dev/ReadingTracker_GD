@@ -12,7 +12,7 @@ public partial class SettingsPage : ContentPage
 		BindingContext = _copy;
 	}
 
-	private async void Save_Clicked(object sender, EventArgs e)
+	private async void Save_Clicked(object? sender, EventArgs e)
 	{
 		App.Settings.CopyFrom(_copy);
 		App.Settings.Save();
@@ -21,7 +21,7 @@ public partial class SettingsPage : ContentPage
 		await Shell.Current.GoToAsync("..");
 	}
 
-	private async void Cancel_Clicked(object sender, EventArgs e)
+	private async void Cancel_Clicked(object? sender, EventArgs e)
 	{
 		await Shell.Current.GoToAsync("..");
 	}

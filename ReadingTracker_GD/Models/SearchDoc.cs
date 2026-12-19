@@ -53,7 +53,7 @@ namespace ReadingTracker_GD.Models
             get
             {
                 if(FirstPublishYear != null)
-                    return FirstPublishYear.ToString();
+                    return FirstPublishYear.ToString()!;
                 return "Year unknown";
             }
         }

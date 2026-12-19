@@ -14,12 +14,12 @@ namespace ReadingTracker_GD.Views
             BindingContext = _viewmodel;
         }
 
-        private async void Settings_Clicked(object sender, EventArgs e)
+        private async void Settings_Clicked(object? sender, EventArgs e)
         {
             await Shell.Current.GoToAsync("settings");
         }
 
-        private async void ResultsView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private async void ResultsView_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (e.CurrentSelection.Count == 0)
                 return;
