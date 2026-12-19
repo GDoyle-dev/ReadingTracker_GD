@@ -77,7 +77,7 @@ namespace ReadingTracker_GD.Models
         [JsonIgnore]
         public string RatingText => Rating > 0 ? $"Rating: {Rating}/5" : "Not rated";
 
-        /* [JsonIgnore]
+         [JsonIgnore]
          public double CoverWidth
          {
              get
@@ -92,7 +92,7 @@ namespace ReadingTracker_GD.Models
          }
 
         [JsonIgnore]
-        public double CoverHeight => CoverWidth * 1.5;*/
+        public double CoverHeight => CoverWidth * 1.5;
 
         public void SetStatus(string newStatus)
         {

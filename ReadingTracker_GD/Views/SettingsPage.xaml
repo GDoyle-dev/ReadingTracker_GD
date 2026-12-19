@@ -2,11 +2,52 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker_GD.Views.SettingsPage"
-             Title="SettingsPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             Title="Settings">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label Text="Theme" FontAttributes="Bold"/>
+            <Picker SelectedItem="{Binding Theme}">
+                <Picker.Items>
+                    <x:String>System</x:String>
+                    <x:String>Light</x:String>
+                    <x:String>Dark</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Default Library Sort" FontAttributes="Bold"/>
+            <Picker SelectedItem="{Binding DefaultSort}">
+                <Picker.Items>
+                    <x:String>Title</x:String>
+                    <x:String>Author</x:String>
+                    <x:String>Rating</x:String>
+                    <x:String>Added</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Default library Filter" FontAttributes="Bold"/>
+            <Picker SelectedItem="{Binding DefaultFilter}">
+                <Picker.Items>
+                    <x:String>All</x:String>
+                    <x:String>Want to Read</x:String>
+                    <x:String>Currently Reading</x:String>
+                    <x:String>Completed</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Cover size" FontAttributes="Bold"/>
+            <Picker SelectedItem="{Binding CoverSize}">
+                <Picker.Items>
+                    <x:String>Small</x:String>
+                    <x:String>Medium</x:String>
+                    <x:String>Large</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,10">
+                <Button Text="Save" Clicked="Save_Clicked"/>
+                <Button Grid.Column="1" Text="Cancel" Clicked="Cancel_Clicked"/>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
