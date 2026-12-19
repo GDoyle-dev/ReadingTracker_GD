@@ -61,7 +61,7 @@ namespace ReadingTracker_GD.ViewModels
         public void ApplyDefaults()
         {
             _sortBy = App.Settings.DefaultSort;
-            StatusFilter = App.Settings.DefaultStatusFilter;
+            StatusFilter = App.Settings.DefaultFilter;
         }
 
         private void SetSort(string sortBy)

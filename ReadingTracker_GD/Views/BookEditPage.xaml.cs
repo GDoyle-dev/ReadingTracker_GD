@@ -5,7 +5,6 @@ namespace ReadingTracker_GD.Views;
 
 [QueryProperty(nameof(Book), "Book")]
 
-
 public partial class BookEditPage : ContentPage
 {
     public LibraryBook? Book { get; set; }
@@ -41,11 +40,7 @@ public partial class BookEditPage : ContentPage
 
     private void ShowCover()
     {
-        string cover = _copy.DisplayCover;
-        if (cover == "")
-            CoverImage.Source = null;
-        else
-            CoverImage.Source = cover;
+        CoverImage.Source = _copy.DisplayCover;
     }
 
     private bool ReadNumber(string? text, out int value)

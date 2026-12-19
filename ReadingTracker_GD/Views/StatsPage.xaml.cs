@@ -1,5 +1,4 @@
 using ReadingTracker_GD.Models;
-using System.Reflection.Emit;
 namespace ReadingTracker_GD.Views;
 
 public partial class StatsPage : ContentPage
@@ -127,8 +126,27 @@ public partial class StatsPage : ContentPage
             row.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(30)));
 
             row.Add(new Label { Text = _months[i], VerticalOptions = LayoutOptions.Center }, 0, 0);
+            row.Add(new ProgressBar { Progress = most > 0 ? (double)perMonth[i] / most : 0 }, 1, 0);
+            row.Add(new Label { Text = perMonth[i].ToString(), VerticalOptions = LayoutOptions.Center }, 2, 0);
 
+            MonthlyLayout.Add(row);
 
+        }
+
+        AuthorsLayout.Children.Clear();
+        if ((authorCounts.Count == 0))
+        {
+            AuthorsLayout.Add(new Label { Text = "Complete some books to see your top authors" });
+            return;
+        }
+
+        int shown = 0;
+        foreach (var pair in authorCounts.OrderByDescending(p => p.Value))
+        {
+            AuthorsLayout.Add(new Label { Text = $"{pair.Key}: {pair.Value} book(s)" });
+            shown++;
+            if (shown == 5)
+                break;
         }
     }
 
