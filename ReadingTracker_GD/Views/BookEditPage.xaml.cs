@@ -114,16 +114,22 @@ public partial class BookEditPage : ContentPage
             if (result == null)
                 return;
 
-            string extension = Path.GetExtension(result.FileName);
+            string name = result.FileName.ToLower();
+            if(!(name.EndsWith(".jpg") || name.EndsWith(".jpeg") || name.EndsWith(".png")))
+            {
+                await DisplayAlertAsync("Wrong file type", "Please choose a jpg or png image", "OK");
+                return;
+            }
+
             string fileKey = _copy.OpenLibraryKey.Replace("/", "_").ToLower();
-            string newPath = Path.Combine(FileSystem.Current.AppDataDirectory,
-                "cover" + fileKey + "_" + DateTime.Now.Ticks + extension);
+            string fileName = "cover" + fileKey + "_" + DateTime.Now.Ticks + Path.GetExtension(name);
+            string path = Path.Combine(FileSystem.Current.AppDataDirectory, fileName);
 
             using Stream input = await result.OpenReadAsync();
-            using FileStream output = File.Create(newPath);
+            using FileStream output = File.Create(path);
             await input.CopyToAsync(output);
 
-            _copy.CustomImageFile = newPath;
+            _copy.CustomImageFile = fileName;
             ShowCover();
         }
         catch (Exception ex)
