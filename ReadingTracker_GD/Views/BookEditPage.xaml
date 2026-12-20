@@ -8,23 +8,23 @@
               ColumnSpacing="16" RowSpacing="12">
 
             <VerticalStackLayout x:Name="CoverPanel" Grid.Row="0" Spacing="8">
-                <Label x:Name="TitleLabel" FontSize="22" FontAttributes="Bold"/>
+                <Label x:Name="TitleLabel" Style="{StaticResource HeadingLabelStyle}"/>
                 <Label x:Name="AuthorLabel"/>
                 <Grid HeightRequest="200" BackgroundColor="LightGrey">
                     <Label Text="No Cover" TextColor="Grey" HorizontalOptions="Center" VerticalOptions="Center"/>
                     <Image x:Name="CoverImage" Aspect="AspectFit"/>
                 </Grid>
                 <Button Text="Choose Custom Cover" Clicked="ChooseCover_Clicked"/>
-                <Button Text="Remover Custom Cover" Clicked="RemoveCover_Clicked"/>
+                <Button Text="Remove Custom Cover" Clicked="RemoveCover_Clicked"/>
             </VerticalStackLayout>
 
             <VerticalStackLayout x:Name="FormPanel" Grid.Row="1" Spacing="8">
                 <Label Text="Status" FontAttributes="Bold"/>
                 <Picker x:Name="StatusPicker">
                     <Picker.Items>
-                        <x:Srring>Want to Read</x:Srring>
-                        <x:Srring>Currently Reading</x:Srring>
-                        <x:Srring>Finished</x:Srring>
+                        <x:String>Want to Read</x:String>
+                        <x:String>Currently Reading</x:String>
+                        <x:String>Finished</x:String>
                     </Picker.Items>
                 </Picker>
 
@@ -46,7 +46,8 @@
                     <Button Text="Save" Clicked="Save_Clicked"/>
                     <Button Grid.Column="1" Text="Cancel" Clicked="Cancel_Clicked"/>
                 </Grid>
-                <Button x:Name="RemoveButton" Text="Remove from Library" Clicked="Remove_Clicked"/>
+                <Button x:Name="RemoveButton" Text="Remove from Library" Clicked="Remove_Clicked"
+                        Style="{StaticResource AlertButtonStyle}"/>
             </VerticalStackLayout>
         </Grid>
     </ScrollView>
