@@ -7,7 +7,7 @@
              Title="Book Details">
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="12">
-            <Grid HeightRequest="220" BackgroundColor="LightGrey">
+            <Grid HeightRequest="220" BackgroundColor="{StaticResource CoverPlaceholder}">
                 <Label Text="No cover" TextColor="Grey" HorizontalOptions="Center" VerticalOptions="Center" />
                 <Image Source="{Binding CoverUrl}" Aspect="AspectFit"/>
             </Grid>

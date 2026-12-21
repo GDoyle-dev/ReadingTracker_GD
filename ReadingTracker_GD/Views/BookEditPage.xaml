@@ -10,7 +10,7 @@
             <VerticalStackLayout x:Name="CoverPanel" Grid.Row="0" Spacing="8">
                 <Label x:Name="TitleLabel" Style="{StaticResource HeadingLabelStyle}"/>
                 <Label x:Name="AuthorLabel"/>
-                <Grid HeightRequest="200" BackgroundColor="LightGrey">
+                <Grid HeightRequest="200" BackgroundColor="{StaticResource CoverPlaceholder}">
                     <Label Text="No Cover" TextColor="Grey" HorizontalOptions="Center" VerticalOptions="Center"/>
                     <Image x:Name="CoverImage" Aspect="AspectFit"/>
                 </Grid>
@@ -24,7 +24,7 @@
                     <Picker.Items>
                         <x:String>Want to Read</x:String>
                         <x:String>Currently Reading</x:String>
-                        <x:String>Finished</x:String>
+                        <x:String>Completed</x:String>
                     </Picker.Items>
                 </Picker>
 

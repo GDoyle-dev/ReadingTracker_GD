@@ -3,7 +3,7 @@ namespace ReadingTracker_GD.Views;
 
 public partial class StatsPage : ContentPage
 {
-    private readonly string[] _months = { "jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
+    private readonly string[] _months = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
 
     public StatsPage()
     {
@@ -14,8 +14,15 @@ public partial class StatsPage : ContentPage
     {
         base.OnAppearing();
         await App.Library.EnsureLoadedAsync();
-        ShowGoal();
+       await ShowGoal();
         ShowStats();
+
+        if (App.Settings.AnimationsEnabled)
+        {
+            GoalHeading.Opacity = 0;
+            GoalHeading.Scale = 0.8;
+            await Task.WhenAll(GoalHeading.FadeToAsync(1, 500), GoalHeading.ScaleToAsync(1, 500, Easing.SpringOut));
+        }
     }
 
     private bool CompletedThisYear(LibraryBook book, int year)
@@ -23,7 +30,7 @@ public partial class StatsPage : ContentPage
         return book.Status == "Completed" && book.DateFinish != null && book.DateFinish.Value.Year == year;
     }
 
-    private void ShowGoal()
+    private async Task ShowGoal()
     {
         int year = DateTime.Now.Year;
         int target = Preferences.Default.Get("GoalTarget" + year, 0);
@@ -45,20 +52,25 @@ public partial class StatsPage : ContentPage
             return;
         }
         GoalLabel.Text = $"{done} of {target} books";
-        GoalBar.Progress = Math.Min(1.0, (double)done / target);
+        double fraction = Math.Min(1.0, (double)done / target);
+        if (App.Settings.AnimationsEnabled)
+            await GoalBar.ProgressTo(fraction, 600, Easing.CubicOut);
+        else
+            GoalBar.Progress = fraction;
 
-        double expected = target * DateTime.Now.DayOfYear / 365.0;
+        int daysInYear = DateTime.IsLeapYear(year) ? 366 : 365;
+        double expected = target * DateTime.Now.DayOfYear / (double)daysInYear;
         double difference = done - expected;
         if (done >= target)
             PaceLabel.Text = "Goal reached";
         else if (difference >= 0)
-            PaceLabel.Text = $"You are {difference:F1} books ahead of your pace.";
+            PaceLabel.Text = $"You are {Math.Ceiling(difference)} books ahead of your pace.";
         else
-            PaceLabel.Text = $"You are {-difference:F1} bools behind your pace.";
+            PaceLabel.Text = $"You are {Math.Ceiling(-difference)} books behind your pace.";
 
     }
 
-    private void SetGoal_Clicked(object? sender, EventArgs e)
+    private async void SetGoal_Clicked(object? sender, EventArgs e)
     {
         if (!int.TryParse(GoalEntry.Text, out int target) || target < 1 || target > 1000)
         {
@@ -67,7 +79,7 @@ public partial class StatsPage : ContentPage
         }
         Preferences.Default.Set("GoalTarget" + DateTime.Now.Year, target);
         GoalEntry.Text = "";
-        ShowGoal();
+       await ShowGoal();
     }
 
     private void ShowStats()
@@ -93,10 +105,12 @@ public partial class StatsPage : ContentPage
                 ratingCount++;
             }
 
+            pagesRead += book.TotalPage;
+
             foreach (string part in book.Authors.Split(','))
             {
                 string name = part.Trim();
-                if (name == "" || name == "Unknown Author")
+                if (name == "" || name == "Unknown author")
                     continue;
                 if (authorCounts.ContainsKey(name))
                     authorCounts[name]++;
@@ -108,7 +122,10 @@ public partial class StatsPage : ContentPage
         if (ratingCount > 0)
             AverageLabel.Text = $"Average rating: {(double)ratingTotal / ratingCount:F1}/5";
         else
-            PagesLabel.Text = $"Total pages in completed books:{pagesRead}";
+            AverageLabel.Text = "Average rating: No rating yet";
+
+
+        PagesLabel.Text = $"Total pages in completed books: {pagesRead}";
 
         MonthlyLayout.Children.Clear();
         int most = 0;

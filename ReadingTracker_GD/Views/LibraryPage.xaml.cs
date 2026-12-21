@@ -25,6 +25,8 @@ public partial class LibraryPage : ContentPage
             _settingsVersion = App.SettingsVersion;
         }
         _viewModel.Refresh();
+        BooksView.ItemsSource = null;
+        BooksView.ItemsSource = _viewModel.Books;
     }
 
     private async void BooksView_SelectionChanged(object? sender, SelectionChangedEventArgs e)
