@@ -8,7 +8,7 @@ namespace ReadingTracker_GD
         public static HttpClient http { get; } = new HttpClient();
         //creates shared LibraryService to manage user books
         public static LibraryService Library { get; } = new LibraryService();
-       // store app setting to access throughout app
+        // store app setting to access throughout app
         public static AppSettings Settings { get; } = new AppSettings();
         //tracks when app settings have changed
         public static int SettingsVersion { get; set; } = 0;
@@ -40,6 +40,14 @@ namespace ReadingTracker_GD
                 Application.Current.UserAppTheme = AppTheme.Dark;
             else
                 Application.Current.UserAppTheme = AppTheme.Unspecified;
+
+            //update android status bar
+#if ANDROID
+            if (Platform.CurrentActivity is MainActivity activity)
+            {
+                activity.UpdateStatusBar();
+            }
+#endif
         }
 
         //creates main app window and displays the AppShell
