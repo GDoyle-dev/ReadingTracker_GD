@@ -2,7 +2,8 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker_GD.Views.BookEditPage"
-             Title="Edit Book">
+             Title="Edit Book"
+             BackgroundColor="{AppThemeBinding Light={StaticResource pageBackground}}">
     <ScrollView>
         <Grid x:Name="EditGrid" Padding="16" RowDefinitions="Auto, Auto" ColumnDefinitions="*"
               ColumnSpacing="16" RowSpacing="12">

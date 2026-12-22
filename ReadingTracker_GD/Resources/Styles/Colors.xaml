@@ -5,6 +5,27 @@
 
     <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
 
+
+    <!--Light theme colours-->
+    <Color x:Key="pageBackground">#FFF8F2</Color>
+    <Color x:Key="cardBackground">#FFFFFF</Color>
+    <Color x:Key="primaryText">#243447</Color>
+    <Color x:Key="secondaryText">#647488</Color>
+    <Color x:Key="primaryAccent">#E99A64</Color>
+    <Color x:Key="Highlight">#FED5B9</Color>
+    <Color x:Key="BorderColour">#DCE5EC</Color>
+
+
+    <!--Dark theme colours-->
+    <Color x:Key="DpageBackground">#17212B</Color>
+    <Color x:Key="DcardBackground">#263544</Color>
+    <Color x:Key="DprimaryText">#FFF8F2</Color>
+    <Color x:Key="DsecondaryText">#C0CCD6</Color>
+    <Color x:Key="DprimaryAccent">#E99A64</Color>
+    <Color x:Key="DBorderColour">#44515D</Color>
+
+
+
     <Color x:Key="CoverPlaceholder">#D9D9D9</Color>
     <Color x:Key="Primary">#512BD4</Color>
     <Color x:Key="PrimaryDark">#ac99ea</Color>
