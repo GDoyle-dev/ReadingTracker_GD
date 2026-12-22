@@ -1,16 +1,23 @@
 ﻿
 namespace ReadingTracker_GD.Models
 {
+    // users settigns, small values are stored with preferences 
     public class AppSettings
     {
+        //Theme applied with ApplyTheme
         public string Theme { get; set; } = "System";
+        // start sort order of library page
         public string DefaultSort { get; set; } = "Title";
+        //start status filter of library page
         public string DefaultFilter { get; set; } = "All";
+       
         public string CoverSize { get; set; } = "Medium";
+        //animations check here first
         public bool AnimationsEnabled { get; set; } = true;
     
 
-    public void Load()
+    //reads saved values 2nd argument is whats used on first run of app
+        public void Load()
         {
             Theme = Preferences.Default.Get("Theme", "System");
             DefaultSort = Preferences.Default.Get("DefaultSort", "Title");
@@ -19,6 +26,7 @@ namespace ReadingTracker_GD.Models
             AnimationsEnabled = Preferences.Default.Get("AnimationsEnabled", true);
         }
 
+        //writes values so remembered after restart
         public void Save()
         {
             Preferences.Default.Set("Theme", Theme);
@@ -28,6 +36,7 @@ namespace ReadingTracker_GD.Models
             Preferences.Default.Set("AnimationsEnabled", AnimationsEnabled);
         }
 
+        //seperate copy 
         public AppSettings Clone()
         {
             return new AppSettings
@@ -41,6 +50,8 @@ namespace ReadingTracker_GD.Models
 
         }
 
+       //copies values into existing object used on Save as other classes hold
+       //reference to same object
         public void CopyFrom(AppSettings other)
         {
             Theme = other.Theme;

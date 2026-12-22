@@ -2,20 +2,27 @@
 
 namespace ReadingTracker_GD.Models
 {
+    //one book returned by api. All fields nullable api leaves out if it has no data
+    //mising field won't crash app
     public class SearchDoc
     {
+        //[JsonPropertyName]maps json name to c# name
+
+        //open library id for book stop duplicates
         [JsonPropertyName("key")]
         public string? Key { get; set; }
 
         [JsonPropertyName("title")]
         public string? Title { get; set; }
 
+        //list as book can have multiple authors
         [JsonPropertyName("author_name")]
         public List<string>? AuthorName { get; set; }
 
         [JsonPropertyName("first_publish_year")]
         public int? FirstPublishYear { get; set; }
 
+        //number used to build cover image address
         [JsonPropertyName("cover_i")]
 
         public int? CoverId { get; set; }
@@ -25,6 +32,7 @@ namespace ReadingTracker_GD.Models
         public int? EditionCount { get; set; }
 
 
+        //book title or untitled if missing or blank
         [JsonIgnore]
         public string DisplayTitle
         {
@@ -36,6 +44,7 @@ namespace ReadingTracker_GD.Models
             }
         }
 
+        //authors joined with , or unknown if none
         [JsonIgnore]
         public string DisplayAuthors
         {
@@ -47,12 +56,14 @@ namespace ReadingTracker_GD.Models
             }
         }
 
+        
         [JsonIgnore]
         public string DisplayYear
         {
             get
             {
-                if(FirstPublishYear != null)
+                //ToString() won't be null as already checked
+                if (FirstPublishYear != null)
                     return FirstPublishYear.ToString()!;
                 return "Year unknown";
             }
@@ -69,6 +80,7 @@ namespace ReadingTracker_GD.Models
             }
         }
 
+        //built from cover id or null if book has no cover
         [JsonIgnore]
         public string? CoverUrl
         {
