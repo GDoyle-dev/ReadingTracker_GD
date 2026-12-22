@@ -33,7 +33,7 @@
                 <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="8">
                     <Entry x:Name="CurrentPageEntry" Placeholder="Current page" Keyboard="Numeric"/>
                     <Label Grid.Column="1" Text="of" VerticalOptions="Center"/>
-                    <Entry x:Name="TotalPageEntry" Grid.Column="2" Placeholder="Total pages" Keyboard="Numeric"/>
+                    <Entry x:Name="TotalPageEntry" Grid.Column="2" Placeholder="Total pages (auto-filled if known)" Keyboard="Numeric"/>
                 </Grid>
 
                 <Label Text="Rating" FontAttributes="Bold"/>

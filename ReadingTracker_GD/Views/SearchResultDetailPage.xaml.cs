@@ -56,7 +56,8 @@ public partial class SearchResultDetailPage : ContentPage
                 Title = Doc.DisplayTitle,
                 Authors = Doc.DisplayAuthors,
                 FirstPublishYear = Doc.FirstPublishYear ?? 0,
-                CoverId = Doc.CoverId ?? 0
+                CoverId = Doc.CoverId ?? 0,
+                TotalPage = Doc.NumberofPagesMedian ?? 0
             };
             //sets book status based on selected option
             book.SetStatus((StatusPicker.SelectedItem as string) ?? "Want to Read");

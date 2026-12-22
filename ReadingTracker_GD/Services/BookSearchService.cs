@@ -8,7 +8,7 @@ namespace ReadingTracker_GD.Services
     public class BookSearchService
     {
        //only requests the api for fields app uses
-        private const string Fields = "key,title,author_name,first_publish_year,cover_i,edition_count";
+        private const string Fields = "key,title,author_name,first_publish_year,cover_i,edition_count,number_of_pages_median";
         //sets max size for cache file
         private const int MaxCacheEntries = 50;
         //created once not on every save
@@ -23,7 +23,7 @@ namespace ReadingTracker_GD.Services
         //cache lives in app data folder
         private string CachePath
         {
-            get { return Path.Combine(FileSystem.Current.AppDataDirectory, "search_cache.json"); }
+            get { return Path.Combine(FileSystem.Current.AppDataDirectory, "search_cache_v2.json"); }
         }
 
         //search by title uses saved result if less than 7 days or call api and save

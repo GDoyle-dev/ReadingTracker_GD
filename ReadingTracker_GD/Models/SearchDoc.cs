@@ -24,12 +24,13 @@ namespace ReadingTracker_GD.Models
 
         //number used to build cover image address
         [JsonPropertyName("cover_i")]
-
         public int? CoverId { get; set; }
 
         [JsonPropertyName("edition_count")]
-
         public int? EditionCount { get; set; }
+
+        [JsonPropertyName("number_of_pages_median")]
+        public int? NumberofPagesMedian { get; set; }
 
 
         //book title or untitled if missing or blank
@@ -89,6 +90,17 @@ namespace ReadingTracker_GD.Models
                 if (CoverId != null)
                     return $"https://covers.openlibrary.org/b/id/{CoverId}-M.jpg";
                 return null;
+            }
+        }
+
+        [JsonIgnore]
+        public string DisplayPages
+        {
+            get
+            {
+                if (NumberofPagesMedian != null)
+                    return $"Pages; about {NumberofPagesMedian}";
+                return "Pages: unknown";
             }
         }
     }
