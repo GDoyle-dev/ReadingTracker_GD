@@ -2,8 +2,7 @@
 using Android.Content.PM;
 using Android.OS;
 using Android.Views;
-using Android.Graphics;
-using System.Data;
+using AndroidX.Core.View;
 
 
 namespace ReadingTracker_GD
@@ -19,22 +18,38 @@ namespace ReadingTracker_GD
 
         public void UpdateStatusBar()
         {
-            if (Window == null)
+            var window = Window;
+            //check if window exists
+            if (window == null)
                 return;
 
-            if (App.Settings.Theme == "Dark")
-            {
-                //dark theme status bar
-                Window?.SetStatusBarColor(Android.Graphics.Color.ParseColor("#17212B"));
+            var decorView = window.DecorView;
+            //check decor view exists
+            if (decorView == null)
+                return;
 
-                Window.InsetsController?.SetSystemBarsAppearance(0, (int)Android.Views.WindowInsetsControllerAppearance.LightStatusBars);
+            bool isDark = App.Settings.Theme == "Dark";
+
+            //set status bar icon colour
+            WindowInsetsControllerCompat? controller = WindowCompat.GetInsetsController(window, decorView);
+
+            if (controller != null)
+            {
+                controller.AppearanceLightStatusBars = !isDark;
             }
-            else
-            {
-                Window?.SetStatusBarColor(Android.Graphics.Color.ParseColor("#FFF8F2"));
 
-                Window.InsetsController?.SetSystemBarsAppearance((int)Android.Views.WindowInsetsControllerAppearance.LightStatusBars, Android.Views.WindowInsetsControllerAppearance.LightStatusBars);
+            if (!OperatingSystem.IsAndroidVersionAtLeast(35))
+            {
+                if (isDark)
+                {
+                    window.SetStatusBarColor(Android.Graphics.Color.ParseColor("#17212B"));
+                }
+                else
+                {
+                    window.SetStatusBarColor(Android.Graphics.Color.ParseColor("#FFF8F2"));
+                }
             }
         }
     }
 }
+
